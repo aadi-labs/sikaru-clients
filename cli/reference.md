@@ -148,7 +148,7 @@ Draft a first agent document, starter checks and suggested apps from a descripti
 
 #### `sikaru agent-documents edit-setting`
 
-Set or remove one setting without rewriting the rest of the document.
+Set or remove a setting, reconciling Reasoning when the model changes.
 
 `POST /v1/projects/{project_id}/agent-documents/settings`
 

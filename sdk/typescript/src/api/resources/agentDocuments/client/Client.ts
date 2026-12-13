@@ -205,7 +205,7 @@ export class AgentDocumentsClient {
     }
 
     /**
-     * Set or remove one setting without rewriting the rest of the document.
+     * Set or remove a setting, reconciling Reasoning when the model changes.
      *
      * @param {string} project_id
      * @param {Sikaru.EditDocumentSetting} request
@@ -223,11 +223,11 @@ export class AgentDocumentsClient {
      *         path: ["path"]
      *     })
      */
-    public editSetting(project_id: string, request: Sikaru.EditDocumentSetting, requestOptions?: AgentDocumentsClient.RequestOptions): core.HttpResponsePromise<Sikaru.ImportedDocument> {
+    public editSetting(project_id: string, request: Sikaru.EditDocumentSetting, requestOptions?: AgentDocumentsClient.RequestOptions): core.HttpResponsePromise<Sikaru.EditedDocument> {
         return core.HttpResponsePromise.fromPromise(this.__editSetting(project_id, request, requestOptions));
     }
 
-    private async __editSetting(project_id: string, request: Sikaru.EditDocumentSetting, requestOptions?: AgentDocumentsClient.RequestOptions): Promise<core.WithRawResponse<Sikaru.ImportedDocument>> {
+    private async __editSetting(project_id: string, request: Sikaru.EditDocumentSetting, requestOptions?: AgentDocumentsClient.RequestOptions): Promise<core.WithRawResponse<Sikaru.EditedDocument>> {
         const _metadata: core.EndpointMetadata = { security: [{ BearerAuth: [] }] };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest({ endpointMetadata: _metadata });
         let _headers: core.Fetcher.Args["headers"] = mergeHeaders(_authRequest.headers, this._options?.headers, requestOptions?.headers);
@@ -247,7 +247,7 @@ export class AgentDocumentsClient {
             logging: this._options.logging
         });
         if (_response.ok) {
-            return { data: _response.body as Sikaru.ImportedDocument, rawResponse: _response.rawResponse };
+            return { data: _response.body as Sikaru.EditedDocument, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

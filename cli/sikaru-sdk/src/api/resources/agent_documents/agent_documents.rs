@@ -174,7 +174,7 @@ impl AgentDocumentsClient {
             .await
     }
 
-    /// Set or remove one setting without rewriting the rest of the document.
+    /// Set or remove a setting, reconciling Reasoning when the model changes.
     ///
     /// # Arguments
     ///
@@ -217,7 +217,7 @@ impl AgentDocumentsClient {
         project_id: &str,
         request: &EditDocumentSetting,
         options: Option<RequestOptions>,
-    ) -> Result<ImportedDocument, ApiError> {
+    ) -> Result<EditedDocument, ApiError> {
         let endpoint_auth_headers = self
             .http_client
             .resolve_endpoint_auth_headers(&options, &[&["BearerAuth"] as &[&str]])

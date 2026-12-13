@@ -22,6 +22,9 @@ pub struct AgentDocument {
     pub document: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub files: Option<HashMap<String, String>>,
+    /// Reasoning for the saved draft.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reasoning: Option<AgentDocumentReasoning>,
     #[serde(default)]
     pub revision: i64,
     #[serde(default)]
@@ -44,6 +47,7 @@ pub struct AgentDocumentBuilder {
     created_at: Option<String>,
     document: Option<String>,
     files: Option<HashMap<String, String>>,
+    reasoning: Option<AgentDocumentReasoning>,
     revision: Option<i64>,
     validation: Option<DocumentValidationView>,
 }
@@ -84,6 +88,11 @@ impl AgentDocumentBuilder {
         self
     }
 
+    pub fn reasoning(mut self, value: AgentDocumentReasoning) -> Self {
+        self.reasoning = Some(value);
+        self
+    }
+
     pub fn revision(mut self, value: i64) -> Self {
         self.revision = Some(value);
         self
@@ -112,6 +121,7 @@ impl AgentDocumentBuilder {
             created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             document: self.document.ok_or_else(|| BuildError::missing_field("document"))?,
             files: self.files,
+            reasoning: self.reasoning,
             revision: self.revision.ok_or_else(|| BuildError::missing_field("revision"))?,
             validation: self.validation.ok_or_else(|| BuildError::missing_field("validation"))?,
         })

@@ -10,6 +10,24 @@ export interface AgentDocument {
     createdAt: string;
     document: string;
     files?: Record<string, string> | undefined;
+    /** Reasoning for the saved draft. */
+    reasoning?: AgentDocument.Reasoning | undefined;
     revision: number;
     validation: Sikaru.DocumentValidationView;
+}
+
+export namespace AgentDocument {
+    /** Reasoning for the saved draft. */
+    export const Reasoning = {
+            Default: "default",
+            Auto: "auto",
+            None: "none",
+            Minimal: "minimal",
+            Low: "low",
+            Medium: "medium",
+            High: "high",
+            Xhigh: "xhigh",
+            Max: "max"
+        } as const;
+    export type Reasoning = typeof Reasoning[keyof typeof Reasoning];
 }

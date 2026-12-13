@@ -6,7 +6,7 @@
 //! ## Type Categories
 //!
 //! - **Request/Response Types**: 280 types for API operations
-//! - **Model Types**: 452 types for data representation
+//! - **Model Types**: 454 types for data representation
 
 pub mod http_channels_http_message_privacy;
 pub mod completions_create_completions_stream_request_prompt;
@@ -110,6 +110,7 @@ pub mod chat_completions_create_completions_request_reasoning_effort;
 pub mod chat_completions_create_completions_request_reasoning_history;
 pub mod chat_completions_create_completions_request_stop;
 pub mod chat_completions_create_completions_request_tool_choice;
+pub mod agent_document_reasoning;
 pub mod agent_document;
 pub mod agent_document_draft;
 pub mod agent_import_eval_suite_request;
@@ -273,6 +274,7 @@ pub mod document_templates;
 pub mod document_validation_view;
 pub mod document_versions;
 pub mod earlier_document_session;
+pub mod edited_document;
 pub mod eligible_release;
 pub mod eligible_releases;
 pub mod end_user;
@@ -843,6 +845,7 @@ pub use chat_completions_create_completions_request_reasoning_effort::CreateComp
 pub use chat_completions_create_completions_request_reasoning_history::CreateCompletionsRequestReasoningHistory;
 pub use chat_completions_create_completions_request_stop::CreateCompletionsRequestStop2;
 pub use chat_completions_create_completions_request_tool_choice::CreateCompletionsRequestToolChoice;
+pub use agent_document_reasoning::AgentDocumentReasoning;
 pub use agent_document::AgentDocument;
 pub use agent_document_draft::AgentDocumentDraft;
 pub use agent_import_eval_suite_request::AgentImportEvalSuiteRequest;
@@ -1006,6 +1009,7 @@ pub use document_templates::DocumentTemplates;
 pub use document_validation_view::DocumentValidationView;
 pub use document_versions::DocumentVersions;
 pub use earlier_document_session::EarlierDocumentSession;
+pub use edited_document::EditedDocument;
 pub use eligible_release::EligibleRelease;
 pub use eligible_releases::EligibleReleases;
 pub use end_user::EndUser;

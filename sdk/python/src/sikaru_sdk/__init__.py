@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .types import (
         AgentDocument,
         AgentDocumentDraft,
+        AgentDocumentReasoning,
         AgentImportEvalSuiteRequest,
         AgentImportImproveRequest,
         AgentImportModelCaptureRequest,
@@ -160,6 +161,7 @@ if typing.TYPE_CHECKING:
         DocumentValidationView,
         DocumentVersions,
         EarlierDocumentSession,
+        EditedDocument,
         EligibleRelease,
         EligibleReleases,
         EndUser,
@@ -629,6 +631,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AgentDocument": ".types",
     "AgentDocumentDraft": ".types",
+    "AgentDocumentReasoning": ".types",
     "AgentImportEvalSuiteRequest": ".types",
     "AgentImportImproveRequest": ".types",
     "AgentImportModelCaptureRequest": ".types",
@@ -821,6 +824,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DreamMemoryRequestEnvironment": ".memory",
     "EarlierDocumentSession": ".types",
     "EditDocumentSettingOp": ".agent_documents",
+    "EditedDocument": ".types",
     "EligibleRelease": ".types",
     "EligibleReleases": ".types",
     "EndUser": ".types",
@@ -1263,6 +1267,7 @@ def __dir__():
 __all__ = [
     "AgentDocument",
     "AgentDocumentDraft",
+    "AgentDocumentReasoning",
     "AgentImportEvalSuiteRequest",
     "AgentImportImproveRequest",
     "AgentImportModelCaptureRequest",
@@ -1455,6 +1460,7 @@ __all__ = [
     "DreamMemoryRequestEnvironment",
     "EarlierDocumentSession",
     "EditDocumentSettingOp",
+    "EditedDocument",
     "EligibleRelease",
     "EligibleReleases",
     "EndUser",

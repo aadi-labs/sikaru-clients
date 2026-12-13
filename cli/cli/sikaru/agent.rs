@@ -28,12 +28,13 @@ const EVENT_PAGE: i64 = 1000;
 type Handler = fn(&ArgMatches, &AppContext) -> Result<(), CliError>;
 
 pub fn install(app: CliApp) -> CliApp {
-    let verbs: [(Command, Handler); 15] = [
+    let verbs: [(Command, Handler); 16] = [
         (folder::init_command(), folder::init),
         (folder::add_command(), folder::add),
         (folder::info_command(), folder::info),
         (list_command(), list),
         (get_command(), get),
+        (reasoning_command(), reasoning),
         (create_command(), create),
         (logs_command(), logs),
         (stop_command(), stop),
@@ -120,6 +121,14 @@ fn list_command() -> Command {
 
 fn get_command() -> Command {
     agent_command("get", "Show one managed agent")
+}
+
+fn reasoning_command() -> Command {
+    agent_command("reasoning", "Show or set draft Reasoning").arg(
+        Arg::new("set").long("set").value_name("REASONING").help(
+            "Model default, Auto, or a level declared by the model (takes effect on publish)",
+        ),
+    )
 }
 
 fn create_command() -> Command {
@@ -475,6 +484,53 @@ fn next_event(stream: &mut Pin<Box<SseStream<RunEvent>>>) -> Result<Option<RunEv
             Some(item) => item.map(Some),
         }
     })
+}
+
+fn reasoning(m: &ArgMatches, ctx: &AppContext) -> Result<(), CliError> {
+    let client = super::agent_transport::client(ctx);
+    let project = value(m, "project");
+    let agent = value(m, "agent");
+    let draft = crate::sdk::block_on(client.agent_documents.get(project, agent, None))?;
+    let draft = match m.get_one::<String>("set") {
+        Some(setting) => save_reasoning(m, &client, agent, draft, setting)?,
+        None => draft,
+    };
+    let setting = serde_json::to_value(&draft.reasoning).map_err(invalid)?;
+    emit(
+        m,
+        &serde_json::json!({
+            "reasoning": setting.as_str().unwrap_or("default"),
+            "revision": draft.revision,
+        }),
+    )
+}
+
+fn save_reasoning(
+    m: &ArgMatches,
+    client: &ApiClient,
+    agent: &str,
+    draft: AgentDocument,
+    setting: &str,
+) -> Result<AgentDocument, CliError> {
+    let request = EditDocumentSetting {
+        document: Some(draft.document),
+        files: draft.files.map(|files| {
+            files
+                .into_iter()
+                .map(|(path, content)| (path, Some(content)))
+                .collect()
+        }),
+        path: vec!["reasoning".into()],
+        value: Some(serde_json::json!(setting)),
+        ..Default::default()
+    };
+    let edited = crate::sdk::block_on(client.agent_documents.edit_setting(
+        value(m, "project"),
+        &request,
+        None,
+    ))?;
+    let files = edited.files.into_iter().collect();
+    super::agent_publish::save(m, client, agent, draft.revision, &files)
 }
 
 fn pull(m: &ArgMatches, ctx: &AppContext) -> Result<(), CliError> {

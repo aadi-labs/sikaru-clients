@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .agent_document import AgentDocument
     from .agent_document_draft import AgentDocumentDraft
+    from .agent_document_reasoning import AgentDocumentReasoning
     from .agent_import_eval_suite_request import AgentImportEvalSuiteRequest
     from .agent_import_improve_request import AgentImportImproveRequest
     from .agent_import_model_capture_request import AgentImportModelCaptureRequest
@@ -161,6 +162,7 @@ if typing.TYPE_CHECKING:
     from .document_validation_view import DocumentValidationView
     from .document_versions import DocumentVersions
     from .earlier_document_session import EarlierDocumentSession
+    from .edited_document import EditedDocument
     from .eligible_release import EligibleRelease
     from .eligible_releases import EligibleReleases
     from .end_user import EndUser
@@ -448,6 +450,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "AgentDocument": ".agent_document",
     "AgentDocumentDraft": ".agent_document_draft",
+    "AgentDocumentReasoning": ".agent_document_reasoning",
     "AgentImportEvalSuiteRequest": ".agent_import_eval_suite_request",
     "AgentImportImproveRequest": ".agent_import_improve_request",
     "AgentImportModelCaptureRequest": ".agent_import_model_capture_request",
@@ -599,6 +602,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DocumentValidationView": ".document_validation_view",
     "DocumentVersions": ".document_versions",
     "EarlierDocumentSession": ".earlier_document_session",
+    "EditedDocument": ".edited_document",
     "EligibleRelease": ".eligible_release",
     "EligibleReleases": ".eligible_releases",
     "EndUser": ".end_user",
@@ -910,6 +914,7 @@ def __dir__():
 __all__ = [
     "AgentDocument",
     "AgentDocumentDraft",
+    "AgentDocumentReasoning",
     "AgentImportEvalSuiteRequest",
     "AgentImportImproveRequest",
     "AgentImportModelCaptureRequest",
@@ -1061,6 +1066,7 @@ __all__ = [
     "DocumentValidationView",
     "DocumentVersions",
     "EarlierDocumentSession",
+    "EditedDocument",
     "EligibleRelease",
     "EligibleReleases",
     "EndUser",

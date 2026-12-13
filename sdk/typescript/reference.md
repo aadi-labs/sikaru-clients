@@ -2196,7 +2196,7 @@ await client.agentDocuments.listResources("project_id");
 </dl>
 </details>
 
-<details><summary><code>client.agentDocuments.<a href="/src/api/resources/agentDocuments/client/Client.ts">editSetting</a>(project_id, { ...params }) -> Sikaru.ImportedDocument</code></summary>
+<details><summary><code>client.agentDocuments.<a href="/src/api/resources/agentDocuments/client/Client.ts">editSetting</a>(project_id, { ...params }) -> Sikaru.EditedDocument</code></summary>
 <dl>
 <dd>
 
@@ -2208,7 +2208,7 @@ await client.agentDocuments.listResources("project_id");
 <dl>
 <dd>
 
-Set or remove one setting without rewriting the rest of the document.
+Set or remove a setting, reconciling Reasoning when the model changes.
 </dd>
 </dl>
 </dd>

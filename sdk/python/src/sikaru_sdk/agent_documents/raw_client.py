@@ -28,6 +28,7 @@ from ..types.document_suggestions import DocumentSuggestions
 from ..types.document_templates import DocumentTemplates
 from ..types.document_validation_view import DocumentValidationView
 from ..types.document_versions import DocumentVersions
+from ..types.edited_document import EditedDocument
 from ..types.error_response import ErrorResponse
 from ..types.imported_document import ImportedDocument
 from ..types.publication_state import PublicationState
@@ -358,9 +359,9 @@ class RawAgentDocumentsClient:
         op: typing.Optional[EditDocumentSettingOp] = OMIT,
         value: typing.Optional[typing.Any] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[ImportedDocument]:
+    ) -> HttpResponse[EditedDocument]:
         """
-        Set or remove one setting without rewriting the rest of the document.
+        Set or remove a setting, reconciling Reasoning when the model changes.
 
         Parameters
         ----------
@@ -381,7 +382,7 @@ class RawAgentDocumentsClient:
 
         Returns
         -------
-        HttpResponse[ImportedDocument]
+        HttpResponse[EditedDocument]
             Successful Response
         """
         _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
@@ -408,9 +409,9 @@ class RawAgentDocumentsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    ImportedDocument,
+                    EditedDocument,
                     parse_obj_as(
-                        type_=ImportedDocument,  # type: ignore
+                        type_=EditedDocument,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2627,9 +2628,9 @@ class AsyncRawAgentDocumentsClient:
         op: typing.Optional[EditDocumentSettingOp] = OMIT,
         value: typing.Optional[typing.Any] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[ImportedDocument]:
+    ) -> AsyncHttpResponse[EditedDocument]:
         """
-        Set or remove one setting without rewriting the rest of the document.
+        Set or remove a setting, reconciling Reasoning when the model changes.
 
         Parameters
         ----------
@@ -2650,7 +2651,7 @@ class AsyncRawAgentDocumentsClient:
 
         Returns
         -------
-        AsyncHttpResponse[ImportedDocument]
+        AsyncHttpResponse[EditedDocument]
             Successful Response
         """
         _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
@@ -2679,9 +2680,9 @@ class AsyncRawAgentDocumentsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    ImportedDocument,
+                    EditedDocument,
                     parse_obj_as(
-                        type_=ImportedDocument,  # type: ignore
+                        type_=EditedDocument,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

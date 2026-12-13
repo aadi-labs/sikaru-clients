@@ -122,6 +122,7 @@ export * from "./DocumentTemplates.js";
 export * from "./DocumentValidationView.js";
 export * from "./DocumentVersions.js";
 export * from "./EarlierDocumentSession.js";
+export * from "./EditedDocument.js";
 export * from "./EligibleRelease.js";
 export * from "./EligibleReleases.js";
 export * from "./EndUser.js";

@@ -3391,7 +3391,7 @@ client.agent_documents.list_resources(
 </dl>
 </details>
 
-<details><summary><code>client.agent_documents.<a href="src/sikaru_sdk/agent_documents/client.py">edit_setting</a>(...) -> ImportedDocument</code></summary>
+<details><summary><code>client.agent_documents.<a href="src/sikaru_sdk/agent_documents/client.py">edit_setting</a>(...) -> EditedDocument</code></summary>
 <dl>
 <dd>
 
@@ -3403,7 +3403,7 @@ client.agent_documents.list_resources(
 <dl>
 <dd>
 
-Set or remove one setting without rewriting the rest of the document.
+Set or remove a setting, reconciling Reasoning when the model changes.
 </dd>
 </dl>
 </dd>

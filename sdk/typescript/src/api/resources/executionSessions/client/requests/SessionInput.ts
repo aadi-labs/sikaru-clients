@@ -43,7 +43,8 @@ export namespace SessionInput {
             Low: "low",
             Medium: "medium",
             High: "high",
-            Xhigh: "xhigh"
+            Xhigh: "xhigh",
+            Max: "max"
         } as const;
     export type ReasoningEffort = typeof ReasoningEffort[keyof typeof ReasoningEffort];
 }

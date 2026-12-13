@@ -6,6 +6,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .agent_document_reasoning import AgentDocumentReasoning
 from .document_access_delta import DocumentAccessDelta
 from .document_validation_view import DocumentValidationView
 
@@ -24,6 +25,11 @@ class AgentDocument(UniversalBaseModel):
     created_at: typing_extensions.Annotated[str, FieldMetadata(alias="createdAt"), pydantic.Field(alias="createdAt")]
     document: str
     files: typing.Optional[typing.Dict[str, str]] = None
+    reasoning: typing.Optional[AgentDocumentReasoning] = pydantic.Field(default=None)
+    """
+    Reasoning for the saved draft.
+    """
+
     revision: int
     validation: DocumentValidationView
 
